@@ -58,7 +58,9 @@
             alt="Elderly man representing oral health issues related to aging" />
 
         <!-- Top Anchor Button -->
-        <a href="#cta-final" class="cta-button">👉 Watch the Official Dental Health Presentation Now</a>
+        <!-- Top Anchor Button -->
+        <a href="#offer-section" class="cta-button" id="hero-anchor">👉 Watch the Official Dental Health Presentation
+            Now</a>
 
 
         <!-- H2 – Introdução -->
@@ -162,10 +164,13 @@
 
 
 
-        <!-- FINAL CTA -->
-        <a id="cta-final" href="https://www.checkout-ds24.com/redir/533733/Everson1/" class="cta-button">👉 Watch the
-            Official Dental
-            Health Presentation Now</a>
+        <!-- FINAL CTA SECTION -->
+        <section id="offer-section">
+            <a id="cta-final" href="https://www.checkout-ds24.com/redir/533733/Everson1/" class="cta-button">👉 Watch
+                the
+                Official Dental
+                Health Presentation Now</a>
+        </section>
         <p class="cta-subtext">(Limited availability — opens in a new window)</p>
 
         <!-- Footer -->
@@ -180,6 +185,24 @@
         </footer>
     </div>
 
+    <script>
+        document.getElementById('hero-anchor').addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.getElementById('offer-section');
+
+            // Reset animation
+            target.classList.remove('reveal-active');
+            void target.offsetWidth; // trigger reflow
+
+            // Scroll with sentiment
+            target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+            // Trigger visual reveal
+            setTimeout(() => {
+                target.classList.add('reveal-active');
+            }, 300);
+        });
+    </script>
 </body>
 
 </html>
